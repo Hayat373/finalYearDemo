@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", "Noto Sans Ethiopic", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans Ethiopic", ui-monospace, monospace;
+
+  --color-ink: #0e1b2c;
+  --color-ink-2: #172a40;
+  --color-ink-3: #24384f;
+  --color-ink-soft: #3a4a5e;
+  --color-muted: #5b6676;
+  --color-faint: #8b94a1;
+  --color-paper: #f6f2ea;
+  --color-paper-2: #efe8da;
+  --color-card: #fffdf9;
+  --color-line: #e2dacb;
+  --color-line-strong: #cfc4ae;
+
+  --color-gold: #c8922a;
+  --color-gold-bright: #dca640;
+  --color-gold-deep: #7d520c;
+  --color-gold-soft: #f6ead0;
+
+  --color-ok: #1f7a4d;
+  --color-ok-soft: #e2f0e7;
+  --color-err: #b42318;
+  --color-err-soft: #fbe8e5;
+  --color-warn: #9a5b00;
+  --color-warn-soft: #fdf0d8;
+  --color-info: #2b5f8a;
+  --color-info-soft: #e3edf6;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-flash: flash 1.6s var(--ease-out-quint);
+  --animate-ring: ring 1.6s ease-out infinite;
+  --animate-rise: rise 0.45s var(--ease-out-quint) both;
+
+  @keyframes flash {
+    0% { background-color: color-mix(in oklab, var(--color-gold) 30%, transparent); }
+    100% { background-color: transparent; }
+  }
+  @keyframes ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.65); opacity: 0; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+/* Woven border inspired by tibeb textile bands — geometric, not a logo. */
+.tibeb {
+  background-image:
+    linear-gradient(135deg, var(--color-gold) 25%, transparent 25%),
+    linear-gradient(225deg, var(--color-gold) 25%, transparent 25%),
+    linear-gradient(45deg, var(--color-gold) 25%, transparent 25%),
+    linear-gradient(315deg, var(--color-gold) 25%, var(--color-ink) 25%);
+  background-position: 6px 0, 6px 0, 0 0, 0 0;
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+}
+
+.paper-grain {
+  background-image:
+    radial-gradient(color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.slip-rule {
+  background-image: linear-gradient(to right, var(--color-line-strong) 50%, transparent 50%);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  background-position: bottom;
+}
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

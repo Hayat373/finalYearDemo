@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/kiosk/IdCapture.tsx"
+        ],
+        "createdAt": "2026-12-09T14:19:14.400Z",
+        "reason": "Claude: L124 is the camera viewfinder's corner brackets (L-shaped border-l-4/border-t-4 marks that follow the frame's rounded corners), not an accent-bordered card"
+      }
+    ]
+  }
+}
